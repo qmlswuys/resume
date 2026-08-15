@@ -1,0 +1,397 @@
+/* ============================================================
+   简历网站样式：屏幕展示 + A4 打印导出
+   ============================================================ */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e3a8a;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --tag-bg: #eef2ff;
+  --tag-text: #3730a3;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, #dbe7fb 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, #dbe7fb 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 48px 20px 120px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- 工具栏 ---------------- */
+.toolbar {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .18);
+}
+.btn:active { transform: scale(.96); }
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #fff;
+}
+.btn-primary:hover { opacity: .92; }
+.btn-ghost {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .08);
+}
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, .85);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+/* ---------------- 编辑模式 ---------------- */
+.edit-banner {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: #1e3a8a;
+  color: #fff;
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .25);
+  white-space: nowrap;
+}
+
+.resume.editing {
+  outline: 2px dashed var(--primary);
+  outline-offset: 10px;
+}
+
+/* ---------------- 简历卡片 ---------------- */
+.resume {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, .14);
+  padding: 52px 60px;
+}
+
+/* 顶部信息区：居中极简排版（主流个人简历网站布局） */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 6px 0 22px;
+  border-bottom: 2px solid var(--primary);
+}
+
+/* 无头像时直接隐藏，整体依然居中完整 */
+.resume.no-avatar .avatar { display: none; }
+
+/* 头像：居中于姓名上方 */
+.avatar {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #dbeafe;
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
+  cursor: pointer;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.avatar-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, .55);
+  color: #fff;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.avatar:hover .avatar-hint { opacity: 1; }
+.avatar-remove {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.avatar:hover .avatar-remove { opacity: 1; }
+.avatar-remove:hover { background: #dc2626; }
+
+/* 姓名：大字号居中，职位为灰色小字 */
+.name {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  color: var(--text);
+}
+.title {
+  margin-top: 6px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* 联系方式：居中单行，圆点分隔，无图标无底色 */
+.contact {
+  list-style: none;
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.contact li + li::before {
+  content: "·";
+  margin: 0 12px;
+  color: #cbd5e1;
+}
+
+/* 分节 */
+.section { margin-top: 30px; }
+.section h2 {
+  font-size: 19px;
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+.section h2::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+.summary {
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* 条目（工作/项目/教育） */
+.item { margin-bottom: 22px; }
+.item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.item-head h3 { font-size: 16.5px; color: var(--text); }
+.item-head .company { color: var(--muted); font-weight: 500; font-size: 14.5px; }
+.item-head time {
+  font-size: 13px;
+  color: var(--muted);
+  background: #f3f4f6;
+  border-radius: 6px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.job { border-left: 3px solid var(--line); padding-left: 16px; }
+.job:hover { border-left-color: var(--primary); }
+
+.item ul {
+  padding-left: 20px;
+  color: #374151;
+  font-size: 14.5px;
+}
+.item li { margin: 4px 0; }
+
+/* 技能标签 */
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-size: 13.5px;
+  border-radius: 999px;
+  padding: 5px 14px;
+  border: 1px solid #e0e7ff;
+}
+
+/* 「添加技能」按钮：编辑模式下显示，虚线样式提示可点击 */
+.add-tag {
+  margin-top: 14px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.add-tag:hover { background: var(--tag-bg); }
+
+/* 证书列表 */
+.plain-list {
+  list-style: none;
+  padding-left: 0;
+}
+.plain-list li {
+  padding: 5px 0 5px 22px;
+  position: relative;
+  color: #374151;
+  font-size: 14.5px;
+}
+.plain-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-size: 13px;
+}
+
+/* ============================================================
+   打印样式：A4 导出 PDF
+   ============================================================ */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html { scroll-behavior: auto; }
+  body {
+    background: #fff;
+    padding: 0;
+    line-height: 1.55;
+  }
+
+  .toolbar,
+  .edit-banner,
+  .add-tag { display: none !important; }
+
+  .resume {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none !important;
+  }
+
+  /* 背景色/强调色在 PDF 中保留 */
+  .hero,
+  .tag,
+  .item-head time {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .hero { padding: 0 0 14px; }
+  .avatar { width: 68px; height: 68px; margin-bottom: 10px; }
+  .avatar-hint,
+  .avatar-remove { display: none !important; }
+  .name { font-size: 29px; }
+  .title { font-size: 12.5px; margin-top: 4px; letter-spacing: 1.5px; }
+  .contact { margin-top: 10px; font-size: 12px; }
+  .contact li + li::before { margin: 0 9px; }
+  .section { margin-top: 20px; }
+  .section h2 { font-size: 16px; margin-bottom: 8px; }
+  .item { margin-bottom: 14px; }
+  .item ul, .summary, .plain-list li { font-size: 13.5px; }
+  .tag { font-size: 12.5px; padding: 3px 11px; }
+
+  /* 分页控制 */
+  .section { break-inside: auto; page-break-inside: auto; }
+  .item { break-inside: avoid; page-break-inside: avoid; }
+  .hero, .item-head { break-after: avoid; page-break-after: avoid; }
+
+  a { color: inherit; text-decoration: none; }
+}
+
+/* ---------------- 小屏适配 ---------------- */
+@media (max-width: 640px) {
+  body { padding: 20px 12px 140px; }
+  .resume { padding: 28px 22px; }
+  .hero { padding-bottom: 16px; }
+  .avatar { width: 72px; height: 72px; margin-bottom: 12px; }
+  .name { font-size: 28px; }
+  .title { font-size: 13px; }
+  .contact { margin-top: 10px; font-size: 12.5px; }
+  .contact li + li::before { margin: 0 8px; }
+  .toolbar {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(6px);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, .18);
+  }
+  .btn { flex: 1; text-align: center; padding: 10px 12px; }
+  .hint { display: none; }
+  .edit-banner { white-space: normal; width: 90%; text-align: center; }
+}

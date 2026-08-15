@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李明 · 前端开发工程师 - 简历</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3E李%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ 导出工具栏（打印时自动隐藏） ============ -->
+  <div class="toolbar" aria-label="简历工具">
+    <button id="printBtn" class="btn btn-primary" type="button">导出 PDF</button>
+    <button id="editToggle" class="btn btn-ghost" type="button">编辑内容</button>
+    <button id="avatarToggle" class="btn btn-ghost" type="button">隐藏头像</button>
+    <button id="resetBtn" class="btn btn-ghost" type="button">恢复示例</button>
+    <p class="hint">或在页面内按 Ctrl / ⌘ + P<br />打印对话框中选择「另存为 PDF」</p>
+  </div>
+
+  <!-- 编辑模式提示条（打印时隐藏） -->
+  <div id="editBanner" class="edit-banner" hidden>✏️ 编辑模式已开启：直接点击任意文字进行修改，修改会自动保存在浏览器中</div>
+
+  <!-- ============ 简历正文（所有内容都可在此修改） ============ -->
+  <main id="resume" class="resume">
+
+    <!-- 顶部信息区：居中排版（头像可选） -->
+    <header class="hero">
+      <div class="avatar" id="avatar" title="点击更换头像">
+        <img id="avatarImg" src="" alt="头像" />
+        <span class="avatar-hint">更换头像</span>
+        <button class="avatar-remove" id="avatarRemove" type="button" title="移除头像" aria-label="移除头像">×</button>
+      </div>
+      <h1 class="name">李 明</h1>
+      <p class="title">前端开发工程师 · 4 年经验</p>
+      <ul class="contact">
+        <li>138-0000-0000</li>
+        <li>liming@example.com</li>
+        <li>上海</li>
+        <li>github.com/liming</li>
+        <li>blog.liming.dev</li>
+      </ul>
+    </header>
+
+    <!-- 个人简介 -->
+    <section class="section" id="profile">
+      <h2>个人简介</h2>
+      <p class="summary">
+        4 年前端开发经验，专注 React / TypeScript 技术栈，主导过 3 个中大型后台系统与 2 个面向 C 端的产品前端。
+        擅长性能优化与前端工程化建设，追求代码质量与用户体验的平衡，乐于分享与团队协作。
+      </p>
+    </section>
+
+    <!-- 工作经历 -->
+    <section class="section" id="experience">
+      <h2>工作经历</h2>
+
+      <article class="item job">
+        <div class="item-head">
+          <h3>高级前端工程师 <span class="company">· 上海某科技有限公司</span></h3>
+          <time>2021.07 – 至今</time>
+        </div>
+        <ul>
+          <li>负责公司核心 SaaS 产品前端架构设计与开发，使用 React + TypeScript 重构核心模块，首屏加载时间由 4.2s 降至 1.8s。</li>
+          <li>搭建前端工程化体系：统一 Lint / 格式化规范与自动化构建部署流水线，发布效率提升约 60%。</li>
+          <li>带领 4 人前端小组，制定代码评审与分支管理规范，并负责 2 名新人的培养。</li>
+        </ul>
+      </article>
+
+      <article class="item job">
+        <div class="item-head">
+          <h3>前端工程师 <span class="company">· 杭州某互联网公司</span></h3>
+          <time>2019.07 – 2021.06</time>
+        </div>
+        <ul>
+          <li>参与电商中台项目，负责商品、订单等核心业务模块，支撑日活用户 50w+。</li>
+          <li>封装通用组件库与业务 Hooks，组件复用率提升约 40%。</li>
+          <li>与后端协作推进接口与错误码规范化，显著减少联调返工。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 项目经历 -->
+    <section class="section" id="projects">
+      <h2>项目经历</h2>
+
+      <article class="item job">
+        <div class="item-head">
+          <h3>数据可视化大屏系统 <span class="company">· 核心开发</span></h3>
+          <time>2023.03 – 2023.08</time>
+        </div>
+        <ul>
+          <li>基于 ECharts + WebSocket 实现实时数据大屏，支持 10 万级数据点流畅渲染。</li>
+          <li>设计可配置的图表模板引擎，运营人员可自助搭建大屏，上线后使用率达 90%。</li>
+        </ul>
+      </article>
+
+      <article class="item job">
+        <div class="item-head">
+          <h3>企业级低代码表单平台 <span class="company">· 前端负责人</span></h3>
+          <time>2022.02 – 2022.12</time>
+        </div>
+        <ul>
+          <li>基于 Schema 驱动实现表单 / 列表的配置化生成，累计沉淀 120+ 业务组件。</li>
+          <li>主导表单渲染引擎与校验体系设计，业务表单开发效率提升 3 倍。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 教育背景 -->
+    <section class="section" id="education">
+      <h2>教育背景</h2>
+      <article class="item edu">
+        <div class="item-head">
+          <h3>某某大学 <span class="company">· 计算机科学与技术（本科）</span></h3>
+          <time>2015.09 – 2019.06</time>
+        </div>
+        <ul>
+          <li>主修课程：数据结构、操作系统、计算机网络、数据库原理；GPA 3.6 / 4.0。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 专业技能 -->
+    <section class="section" id="skills">
+      <h2>专业技能</h2>
+      <div class="tags">
+        <span class="tag">JavaScript / TypeScript</span>
+        <span class="tag">React / Vue</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Webpack / Vite</span>
+        <span class="tag">CI/CD · Docker</span>
+        <span class="tag">ECharts</span>
+        <span class="tag">微信小程序</span>
+        <span class="tag">Git</span>
+      </div>
+      <button id="addSkillBtn" class="add-tag" type="button" hidden>＋ 添加技能</button>
+    </section>
+
+    <!-- 证书与荣誉 -->
+    <section class="section" id="honors">
+      <h2>证书与荣誉</h2>
+      <ul class="plain-list">
+        <li>大学英语六级（CET-6）</li>
+        <li>2022 年度公司「优秀员工」</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- 头像上传用的隐藏文件选择框 -->
+  <input type="file" id="avatarInput" accept="image/*" hidden />
+
+  <script src="script.js"></script>
+</body>
+</html>
